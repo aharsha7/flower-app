@@ -1,0 +1,48 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  profilePictureUrl: String
+}
+
+type FlowerArrangement @table {
+  name: String!
+  description: String!
+  price: Float!
+  imageUrl: String!
+  createdAt: Timestamp!
+  occasion: String
+  flowerTypes: [String]
+}
+
+type Order @table {
+  user: User!
+  deliveryAddress: DeliveryAddress!
+  orderDate: Timestamp!
+  totalAmount: Float!
+  status: String!
+  deliveryDate: Date!
+  personalMessage: String
+  notes: String
+}
+
+type OrderItem @table {
+  order: Order!
+  flowerArrangement: FlowerArrangement!
+  quantity: Int!
+  unitPrice: Float!
+}
+
+type DeliveryAddress @table {
+  user: User!
+  streetAddress: String!
+  city: String!
+  state: String!
+  zipCode: String!
+  country: String!
+  recipientName: String!
+  recipientPhoneNumber: String!
+  apartmentUnit: String
+  isDefault: Boolean
+}

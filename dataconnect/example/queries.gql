@@ -1,0 +1,43 @@
+mutation CreateUser($displayName: String!, $email: String!, $phoneNumber: String, $profilePictureUrl: String) @auth(level: USER) {
+  user_insert(data: {
+    displayName: $displayName,
+    email: $email,
+    createdAt_expr: "request.time",
+    phoneNumber: $phoneNumber,
+    profilePictureUrl: $profilePictureUrl
+  })
+}
+
+query GetFlowerArrangements @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  flowerArrangements {
+    id
+    name
+    description
+    price
+    imageUrl
+    flowerTypes
+    occasion
+  }
+}
+
+mutation CreateOrder($deliveryAddressId: UUID!, $deliveryDate: Date!, $notes: String, $personalMessage: String, $status: String!, $totalAmount: Float!) @auth(level: USER) {
+  order_insert(data: {
+    userId_expr: "auth.uid",
+    deliveryAddressId: $deliveryAddressId,
+    deliveryDate: $deliveryDate,
+    notes: $notes,
+    orderDate_expr: "request.time",
+    personalMessage: $personalMessage,
+    status: $status,
+    totalAmount: $totalAmount
+  })
+}
+
+query GetMyOrders @auth(level: USER) {
+  orders(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    deliveryDate
+    status
+    totalAmount
+  }
+}

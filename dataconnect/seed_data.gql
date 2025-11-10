@@ -1,0 +1,92 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This mutation is for demo purposes and does not require authentication") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  deliveryAddress_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      recipientName: "Demo User 1",
+      recipientPhoneNumber: "555-123-4567",
+      streetAddress: "123 Main St",
+      city: "Anytown",
+      state: "CA",
+      zipCode: "91234",
+      country: "USA"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      recipientName: "Demo User 2",
+      recipientPhoneNumber: "555-987-6543",
+      streetAddress: "456 Elm St",
+      city: "Springfield",
+      state: "IL",
+      zipCode: "62704",
+      country: "USA"
+    }
+  ])
+  flowerArrangement_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      name: "Roses",
+      description: "A beautiful arrangement of red roses",
+      imageUrl: "http://example.com/roses.jpg",
+      price: 29.99,
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      name: "Lilies",
+      description: "An elegant arrangement of white lilies",
+      imageUrl: "http://example.com/lilies.jpg",
+      price: 39.99,
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  order_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      deliveryAddressId: "650e8400-e29b-41d4-a716-446655440000",
+      orderDate: "2024-04-27T12:00:00Z",
+      deliveryDate: "2024-04-28",
+      totalAmount: 29.99,
+      status: "pending"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      deliveryAddressId: "650e8400-e29b-41d4-a716-446655440001",
+      orderDate: "2024-04-27T12:00:00Z",
+      deliveryDate: "2024-04-29",
+      totalAmount: 39.99,
+      status: "pending"
+    }
+  ])
+  orderItem_insertMany(data: [
+    {
+      orderId: "850e8400-e29b-41d4-a716-446655440000",
+      flowerArrangementId: "750e8400-e29b-41d4-a716-446655440000",
+      quantity: 1,
+      unitPrice: 29.99
+    },
+    {
+      orderId: "850e8400-e29b-41d4-a716-446655440001",
+      flowerArrangementId: "750e8400-e29b-41d4-a716-446655440001",
+      quantity: 1,
+      unitPrice: 39.99
+    }
+  ])
+}
